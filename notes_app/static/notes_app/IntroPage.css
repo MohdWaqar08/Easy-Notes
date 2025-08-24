@@ -1,0 +1,115 @@
+:root {
+    --bg-color: #f3e8f4;       /* page background */
+    --form-bg: #ffffff;        /* form background */
+    --text-color: #3b3b3b;     /* text color */
+    --accent-color: #8e44ad;   /* purple button */
+    --accent-hover: #732d91;   /* darker purple hover */
+    --border-color: #d2b9dd;   /* light border */
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+    background: var(--form-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 1.5rem;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.1);
+}
+
+.hero-img {
+    max-width: 200px;
+    margin-bottom: 1.5rem;
+    border-radius: 1rem;
+}
+
+.about-app h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.about-app h1 span {
+    color: var(--accent-color);
+}
+
+.about-app p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn.primary {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--accent-color);
+    border: 2px solid var(--accent-color);
+}
+
+.btn.secondary:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+
+.about-dev {
+    margin-top: 3rem;
+    padding: 2rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    background: var(--form-bg);
+    border-radius: 1rem;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.05);
+}
+
+.about-dev h2 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.about-dev p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.dev-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--accent-color);
+}

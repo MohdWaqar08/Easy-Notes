@@ -1,0 +1,11 @@
+    
+    
+    
+    <ul>
+        {% if request.user.is_athunticated %}
+        <li><a href="/login/">Login</a></li>
+        {% else %}
+        <li><a href="/logout/">Logout</a></li>
+    </ul>
+
+    {% block base %}{% endblock %}

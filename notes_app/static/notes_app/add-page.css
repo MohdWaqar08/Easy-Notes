@@ -1,0 +1,87 @@
+:root {
+    --bg-color: #f3e8f4;       /* page background */
+    --form-bg: #ffffff;        /* form background */
+    --text-color: #3b3b3b;     /* text color */
+    --accent-color: #8e44ad;   /* purple button */
+    --accent-hover: #732d91;   /* darker purple hover */
+    --border-color: #d2b9dd;   /* light border */
+}
+
+/* Page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Form container - bigger but not touching edges */
+form {
+    background: var(--form-bg);
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 80%;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+/* Headings */
+form h1, form h2 {
+    margin-top: 0;
+    color: var(--accent-color);
+}
+
+/* Field wrapper */
+form p {
+    margin-bottom: 20px;
+}
+
+/* Error messages BELOW fields */
+ul.errorlist {
+    list-style: none;
+    margin: 5px 0 0;
+    padding: 0;
+    color: red;
+    font-size: 13px;
+}
+
+/* Inputs and textareas */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background: #faf8fb;
+    color: var(--text-color);
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Submit button */
+button[type="submit"] {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--accent-hover);
+}

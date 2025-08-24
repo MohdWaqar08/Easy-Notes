@@ -1,0 +1,82 @@
+/* =========================
+   COLOR PALETTE VARIABLES
+   ========================= */
+:root {
+    --bg-color: #f3e8f4;       /* light lavender background */
+    --form-bg: #ffffff;        /* form background */
+    --text-color: #3b3b3b;     /* general text */
+    --accent-color: #9a73b5;   /* lavender accent */
+    --accent-hover: #805b99;   /* darker hover accent */
+    --border-color: #d2b9dd;   /* light border */
+}
+
+/* =========================
+   PAGE STYLING
+   ========================= */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* move form to top instead of dead center */
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+form {
+    background: var(--form-bg);
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    width: 80%; /* make it much wider but not edge-to-edge */
+    max-width: 900px; /* keeps it from becoming a monster on big screens */
+    border: 1px solid var(--border-color);
+}
+
+/* Headings inside the form */
+form h1, form h2, form h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+/* Form fields */
+form p {
+    margin-bottom: 18px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #faf8fb;
+    color: var(--text-color);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Submit button */
+button[type="submit"] {
+    background-color: #8e44ad; /* hardcoded blue for buttons only */
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease-in-out;
+}
+
+button[type="submit"]:hover {
+    background-color: #732d91 ;
+}

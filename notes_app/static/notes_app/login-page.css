@@ -1,0 +1,129 @@
+:root {
+    --bg-color: #f3e8f4;       /* page background */
+    --form-bg: #ffffff;        /* form background */
+    --text-color: #3b3b3b;     /* text color */
+    --accent-color: #8e44ad;   /* purple button */
+    --accent-hover: #732d91;   /* darker purple hover */
+    --border-color: #d2b9dd;   /* light border */
+}
+
+/* Page layout */
+/* Body background */
+body {
+    background-color: var(--bg-color);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Form container */
+form {
+    background-color: var(--form-bg);
+    padding: 35px 30px; /* Increased vertical padding */
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    min-height: 420px; /* Slightly taller form */
+    box-sizing: border-box;
+}
+
+/* Heading */
+form h2 {
+    margin-bottom: 25px;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+/* Input fields */
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+form label {
+    font-weight: bold;
+    color: var(--text-color);
+    display: block;
+    margin-top: 12px;
+}
+
+/* Submit button */
+form button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+    transition: background-color 0.3s;
+}
+
+form button:hover {
+    background-color: var(--accent-hover);
+}
+
+/* Link under form */
+form p {
+    text-align: center;
+    margin-top: 18px;
+}
+
+form a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+form a:hover {
+    text-decoration: underline;
+}
+
+/* Messages container */
+.messages {
+    margin-bottom: 15px;
+}
+
+.messages .alert {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Message colors matching theme */
+.alert-success {
+    background-color: #e6f4ea;
+    color: #1b5e20;
+    border: 1px solid #c8e6c9;
+}
+
+.alert-error {
+    background-color: #fbe9e7;
+    color: #b71c1c;
+    border: 1px solid #ffcdd2;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.alert-info {
+    background-color: #ede7f6;
+    color: var(--accent-color);
+    border: 1px solid var(--border-color);
+}
+

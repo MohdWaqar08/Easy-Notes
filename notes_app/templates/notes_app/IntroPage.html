@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Notes - Welcome</title>
+    <link rel="stylesheet" href="{% static 'notes_app/IntroPage.css' %}">
+</head>
+<body>
+    <div class="container">
+        <!-- Logo / Hero Image -->
+        <div class="image-box">
+            <img src="{% static 'notes_app/images/image-box.jpg' %}" alt="Easy Notes" class="hero-img">
+        </div>
+
+        <!-- About App -->
+        <div class="about-app">
+            <h1><span>{{ user.username }}</span></h1> <!--This is where the dynamic username will be shown-->
+            <h1>Welcome to <span>Easy Notes</span></h1>
+            <p>
+                Your personal space to write, organize, and manage notes effortlessly.  
+                Stay productive and keep your thoughts safe — all in one place.
+            </p>
+        </div>
+
+        <!-- Actions -->
+        <!--In this action div, we have to create a if statement, such that if the user is logged in then this shows "Go to home Page" else what it is showing right now  -->
+        <div class="actions">
+            {% if request.user.is_authenticated %}
+            <a href="/home-page/" class="btn primary">Go to Home</a>
+            {% else %}
+            <a href="/login-page/" class="btn primary">Login</a>
+            <a href="/register-page/" class="btn secondary">Sign Up</a>
+            {% endif %}
+        </div>
+
+        <!-- About Developer -->
+        <div class="about-dev">
+            <img src="{% static 'notes_app/images/Profile-Pic.png' %}" alt="Developer" class="dev-img">
+            <h2>About the Developer</h2>
+            <p>
+                Hi, I’m <strong>Mohd Waqar</strong>, a student at  
+                <em>Oriental Institute of Science and Technology</em>.  
+                I’m currently exploring <strong>web development</strong> and <strong>Python</strong>, and this project is one of my first steps.  
+            </p>
+            <p>
+                📧 Email: <a href="mailto:mohdwaqar2728@gmail.com">mohdwaqar2728@gmail.com</a><br>
+                💻 GitHub: <a href="https://github.com/MohdWaqar08" target="_blank">MohdWaqar08</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

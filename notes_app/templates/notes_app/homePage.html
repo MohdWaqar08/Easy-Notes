@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'notes_app/home.css' %}">
+    <title>Notes App</title>
+</head>
+<body>
+    <header class="navbar">
+        <form action="{% url 'search-note' %}" method="get" class="search-form">
+            <input type="text" name="search" placeholder="Search here..."> 
+            <button>Search</button>
+        </form>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/" class="logo-link">
+                        <img src="{% static 'notes_app/images/logo.jpg' %}" alt="Welcome" class="nav-logo">
+                    </a>
+                </li>
+
+                {% if request.user.is_authenticated %}
+                    <li><a href="/logout/">Logout</a></li>
+                {% else %}
+                    <li><a href="/login/">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <div class="add-note">
+            <a href="/add-note/">+ Add note</a>
+        </div>
+
+        <div class="notes-container">
+            {% for note in queryset %}
+            <div class="note-card">
+                <h3>{{ note.title }}</h3>
+                <p>{{ note.content }}</p>
+                <div class="note-actions">
+                    <a href="/update-note/{{note.id}}" class="btn edit-btn">Read / Edit</a>
+                    <a href="/delete-note/{{note.id}}" class="btn delete-btn">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
