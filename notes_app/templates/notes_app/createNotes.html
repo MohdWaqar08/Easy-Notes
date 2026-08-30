@@ -12,6 +12,36 @@
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Submit</button>
+
+    <textarea id="noteContent" class="ai-textarea" placeholder="Paste your text here to correct its grammar"></textarea>
+        <button type="button" onclick="fixGrammar()">Fix Grammar</button>
+
+            <script>
+            function fixGrammar() {
+                const text = document.getElementById("noteContent").value;
+
+                fetch("/grammar-correct/", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": "{{ csrf_token }}",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ text: text })   // send JSON
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.corrected) {
+                        document.getElementById("noteContent").value = data.corrected;
+                    } else {
+                        alert("Error: " + JSON.stringify(data));  // show error if no corrected text
+                    }
+                })
+                .catch(err => console.error("Fetch error:", err));
+            }
+
+            </script>
+
+    
 </form>
 </body>
 </html>

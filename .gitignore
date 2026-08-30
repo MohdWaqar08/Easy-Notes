@@ -30,3 +30,4 @@ static_root/
 .idea/
 .DS_Store
 Thumbs.db
+.env

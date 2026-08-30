@@ -11,4 +11,5 @@ urlpatterns = [
     path('delete-note/<int:id>/',views.delete_note,name='delete-note'),
     path('update-note/<int:id>/',views.update_note,name='update-note'),
     path('search-note/',views.search_note,name='search-note'),
+    path("grammar-correct/", views.grammar_correction, name="grammar_correction"),
 ]

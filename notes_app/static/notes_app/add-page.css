@@ -63,6 +63,9 @@ textarea {
     margin-top: 5px;
     box-sizing: border-box;
 }
+.ai-textarea{
+    margin-top: 10px;
+}
 
 textarea {
     resize: vertical;
@@ -70,7 +73,7 @@ textarea {
 }
 
 /* Submit button */
-button[type="submit"] {
+button {
     background-color: var(--accent-color);
     color: white;
     border: none;
@@ -80,8 +83,14 @@ button[type="submit"] {
     cursor: pointer;
     width: 100%;
     transition: background-color 0.2s ease-in-out;
+    margin-bottom: 10px;
+    margin-top: 20px;
 }
 
-button[type="submit"]:hover {
+button:hover {
     background-color: var(--accent-hover);
+}
+
+button[type="submit"]{
+    margin-top: 5px;
 }

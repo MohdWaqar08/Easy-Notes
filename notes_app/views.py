@@ -7,6 +7,11 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.decorators import login_required
+import json
+import requests
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
 
 
 # Create your views here.
@@ -149,7 +154,34 @@ def search_note(request):
     context = {'queryset':query}
     return render(request,'notes_app/homePage.html',context)
 
-    
+#Adding AI for the app
+
+@csrf_exempt
+def grammar_correction(request):
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body.decode("utf-8"))
+            text = data.get("text", "")
+
+            # API_URL = "https://api-inference.huggingface.co/models/vennify/t5-base-grammar-correction"
+            API_URL = "https://api-inference.huggingface.co/models/prithivida/grammar_error_correcter_v1"
+            headers = {"Authorization": f"Bearer {settings.HF_TOKEN}"}
+            payload = {"inputs": f"grammar: {text}"}
+
+            response = requests.post(API_URL, headers=headers, json=payload)
+
+            if response.status_code == 200:
+                result = response.json()
+                corrected_text = result[0]['generated_text']
+                return JsonResponse({"corrected": corrected_text})
+            else:
+                return JsonResponse({"error": "API request failed", "details": response.text}, status=500)
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+
+    return JsonResponse({"error": "POST request required"}, status=400)
+
+
 
     
 

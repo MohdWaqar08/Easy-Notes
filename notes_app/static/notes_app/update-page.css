@@ -5,8 +5,8 @@
     --bg-color: #f3e8f4;       /* light lavender background */
     --form-bg: #ffffff;        /* form background */
     --text-color: #3b3b3b;     /* general text */
-    --accent-color: #9a73b5;   /* lavender accent */
-    --accent-hover: #805b99;   /* darker hover accent */
+    --accent-color: #8e44ad;   /* lavender accent */
+    --accent-hover: #732d91;   /* darker hover accent */
     --border-color: #d2b9dd;   /* light border */
 }
 
@@ -65,18 +65,24 @@ textarea {
 }
 
 /* Submit button */
-button[type="submit"] {
-    background-color: #8e44ad; /* hardcoded blue for buttons only */
+button {
+    background-color: var(--accent-color);
     color: white;
     border: none;
     padding: 12px 18px;
-    font-size: 15px;
-    border-radius: 8px;
+    font-size: 16px;
+    border-radius: 6px;
     cursor: pointer;
     width: 100%;
     transition: background-color 0.2s ease-in-out;
+    margin-bottom: 10px;
+    margin-top: 20px;
 }
 
-button[type="submit"]:hover {
-    background-color: #732d91 ;
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+button[type="submit"]{
+    margin-top: 5px;
 }
